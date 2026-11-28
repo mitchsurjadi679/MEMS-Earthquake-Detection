@@ -17,6 +17,18 @@ Author: Mitchel. Mentor: Chima McGruder (Indigo Research).
 | `hardware/calibration/` | Calibration and activity-tagging tools (Colab notebook included) |
 | `stead/` | How published STEAD projects read and train on the data, re-implemented recipes, and an experiment bench |
 | `eqtransformer_test/` | Runs the open-source EQTransformer (Mousavi et al. 2020) on STEAD traces at clean and simulated-MEMS quality |
+| `ondevice/` | On-node detector: trains and tests detection rate, false alarms per hour and delay; exports the model for the ESP32 |
+| `firmware/esp32_detector/` | ESP32 sketch that runs the detector on the board, with no server or internet |
+
+## On-node detection, quick start
+
+```
+pip install numpy scipy pandas scikit-learn xgboost h5py
+python ondevice/train_eval.py --quick      # synthetic stand-in data, about 10 s
+python ondevice/test_parity.py             # checks the ESP32 C code matches Python (needs gcc)
+```
+
+See `ondevice/README.md` for real data (STEAD plus your own logger noise) and putting the model on the ESP32.
 
 ## Data and models (not in this repo)
 

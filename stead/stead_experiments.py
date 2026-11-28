@@ -21,7 +21,7 @@ Run:
   python stead_experiments.py --only model,alarm     # some factors only
   python stead_experiments.py --grid normalize,noise_source   # every combination of two factors
   python stead_experiments.py --set model=rf --only augment   # change the baseline first
-  python stead_experiments.py --stead merge.hdf5 merge.csv --logs ../prototype/logger/data
+  python stead_experiments.py --stead merge.hdf5 merge.csv --logs ../hardware/logger/data
   python stead_experiments.py --list                 # print the factors and their levels
   python stead_experiments.py --selftest             # fast features == stead_data_recipes.py
 
@@ -571,7 +571,7 @@ def load_logs(log_dir, chunk_min=10, labels_csv=None, max_hours=None):
     e.g. "2026-10-01 12:00:05, 2026-10-01 12:00:20, footsteps", and lets the results
     say which activity set off each false alarm.
     """
-    sys.path.insert(0, os.path.join(HERE, "..", "prototype", "logger", "computer"))
+    sys.path.insert(0, os.path.join(HERE, "..", "hardware", "logger", "computer"))
     from read_logs import load
 
     df = load(log_dir)

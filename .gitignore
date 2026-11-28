@@ -10,3 +10,5 @@ __pycache__/
 quake_data/
 results*/
 .DS_Store
+results_ondevice/
+firmware/host_test/run_node
