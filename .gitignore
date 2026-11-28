@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+# data and model weights stay out of git
+*.hdf5
+*.h5
+*.npy
+*.csv.gz
+quake_data/
+results*/
+.DS_Store
