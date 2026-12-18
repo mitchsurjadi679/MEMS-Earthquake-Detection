@@ -3,24 +3,16 @@ Test EQTransformer (Mousavi et al. 2020, MIT licence) on STEAD traces,
 then push it toward ADXL345 (MEMS) data quality.
 
 Experiments
-  E1  clean STEAD traces as the paper used them (sanity check / reproduction)
-  E2  the same quakes as an ADXL345 would record them: converted to
+  E1: clean STEAD traces as the paper used them (sanity check/reproduction)
+  E2: the same quakes as an ADXL345 would record them: converted to
     acceleration, scaled to a peak amplitude in milli-g, sensor noise added,
     quantised to the ADXL345 step. Fed to the model either as acceleration
     (raw MEMS) or integrated back to velocity (what the model was trained on).
-  E3  lower sampling rate ("does it work with less cadence?")
-  E4  only tau seconds of P-wave in the window ("how much foresight does it
+  E3: lower sampling rate ("does it work with less cadence?")
+  E4: only tau seconds of P-wave in the window ("how much foresight does it
     need?"), i.e. the decision time T_decide of a local warning
-  E5  false alarms on noise-only windows: sensor noise, footsteps, door slams,
+  E5: false alarms on noise-only windows: sensor noise, footsteps, door slams,
     a passing truck ("reducing FP"). Original vs conservative model.
-
-Everything a reader needs to trace each number is in this file.
-Usage:
-  python eqt_mems_test.py --hdf5 100samples.hdf5 --csv 100samples.csv \
-    --model EqT_original_model.h5 --model2 EqT_model_conservative.h5 \
-    --utils_dir <folder holding EqT_utils.py> --out results
-On your full STEAD copy, add --test_list test.npy --n 2000 to use only the
-paper's held-out test traces.
 """
 
 import argparse, json, os, sys, time
@@ -53,7 +45,7 @@ def load_eqt(path, utils_dir):
   )
 
 
-BANDPASS = True  # set by --no_bandpass; EqT was trained on 1-45 Hz band-passed STEAD windows
+BANDPASS = True #EqT was trained on 1-45 Hz band-passed STEAD windows
 
 
 def prefilter(x):
@@ -82,7 +74,7 @@ def run(model, windows, batch=64):
 
 
 def score(det, pp, sp, p_true, s_true, det_thr=0.5, pick_thr=0.1):
-  """Per window: detected?, P pick error (s), S pick error (s)."""
+  #Per window: detected?, P pick error (s), S pick error (s).
   out = []
   for i in range(len(det)):
     # A detection only counts if the detection curve is high at the true P arrival
